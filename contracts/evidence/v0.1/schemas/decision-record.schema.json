@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "decision-record.schema.json",
+  "title": "DecisionRecord",
+  "type": "object",
+  "required": [
+    "schema",
+    "decision_id",
+    "target",
+    "action",
+    "actor",
+    "rationale",
+    "decided_at"
+  ],
+  "properties": {
+    "schema": {
+      "const": "decision-record/0.1"
+    },
+    "decision_id": {
+      "$ref": "common.schema.json#/$defs/TypedId"
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/ObjectRef"
+    },
+    "action": {
+      "enum": [
+        "accept",
+        "reject",
+        "defer",
+        "supersede",
+        "request-review",
+        "override",
+        "abstain"
+      ]
+    },
+    "actor": {
+      "$ref": "common.schema.json#/$defs/Actor"
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "decided_at": {
+      "$ref": "common.schema.json#/$defs/Rfc3339"
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "additionalProperties": false
+}

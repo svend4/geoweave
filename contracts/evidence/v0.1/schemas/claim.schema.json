@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claim.schema.json",
+  "title": "Claim",
+  "type": "object",
+  "required": [
+    "schema",
+    "claim_id",
+    "subject",
+    "predicate",
+    "object",
+    "modality",
+    "claimant",
+    "created_at",
+    "security"
+  ],
+  "properties": {
+    "schema": {
+      "const": "claim/0.1"
+    },
+    "claim_id": {
+      "$ref": "common.schema.json#/$defs/TypedId"
+    },
+    "subject": {
+      "$ref": "common.schema.json#/$defs/SubjectRef"
+    },
+    "predicate": {
+      "type": "string",
+      "minLength": 1
+    },
+    "object": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "reference"
+          ],
+          "properties": {
+            "reference": {
+              "$ref": "common.schema.json#/$defs/SubjectRef"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "literal"
+          ],
+          "properties": {
+            "literal": {},
+            "datatype": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scope": {
+      "$ref": "common.schema.json#/$defs/TimeScope"
+    },
+    "modality": {
+      "enum": [
+        "asserted",
+        "possible",
+        "counterfactual",
+        "negated",
+        "normative",
+        "predicted"
+      ]
+    },
+    "claimant": {
+      "$ref": "common.schema.json#/$defs/Actor"
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/Rfc3339"
+    },
+    "security": {
+      "$ref": "common.schema.json#/$defs/SecurityContext"
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "additionalProperties": false
+}

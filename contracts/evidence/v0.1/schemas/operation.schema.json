@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "operation.schema.json",
+  "title": "EvidenceDelta operation",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/PutVersion"
+    },
+    {
+      "$ref": "#/$defs/Retire"
+    },
+    {
+      "$ref": "#/$defs/Relate"
+    },
+    {
+      "$ref": "#/$defs/Unrelate"
+    },
+    {
+      "$ref": "#/$defs/RecordVerification"
+    },
+    {
+      "$ref": "#/$defs/RecordDecision"
+    },
+    {
+      "$ref": "#/$defs/MergeBranch"
+    }
+  ],
+  "$defs": {
+    "PutVersion": {
+      "type": "object",
+      "required": [
+        "op_id",
+        "kind",
+        "logical_id",
+        "object_type",
+        "schema_ref",
+        "version_id",
+        "value"
+      ],
+      "properties": {
+        "op_id": {
+          "$ref": "common.schema.json#/$defs/TypedId"
+        },
+        "kind": {
+          "const": "put-version"
+        },
+        "logical_id": {
+          "$ref": "common.schema.json#/$defs/TypedId"
+        },
+        "object_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema_ref": {
+          "$ref": "common.schema.json#/$defs/SchemaRef"
+        },
+        "version_id": {
+          "$ref": "common.schema.json#/$defs/Sha256Digest"
+        },
+        "value": {},
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/Extensions"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Retire": {
+      "type": "object",
+      "required": [
+        "op_id",
+        "kind",
+        "logical_id",
+        "reason"
+      ],
+      "properties": {
+        "op_id": {
+          "$ref": "common.schema.json#/$defs/TypedId"
+        },
+        "kind": {
+          "const": "retire"
+        },
+        "logical_id": {
+          "$ref": "common.schema.json#/$defs/TypedId"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/Extensions"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Relate": {
+      "type": "object",
+      "required": [
+        "op_id",
+        "kind",
+        "logical_id",
+        "version_id",
+        "relation"
+      ],
+      "properties": {
+        "op_id": {
+          "$ref": "common.schema.json#/$defs/TypedId"
+        },
+        "kind": {
+          "const": "relate"
+        },
+        "logical_id": {
+          "$ref": "common.schema.json#/$defs/TypedId"
+        },
+        "version_id": {
+          "$ref": "common.schema.json#/$defs/Sha256Digest"
+        },
+        "relation": {
+          "$ref": "evidence-link.schema.json"
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/Extensions"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Unrelate": {
+      "type": "object",
+      "required": [
+        "op_id",
+        "kind",
+        "logical_id",
+        "reason"
+      ],
+      "properties": {
+        "op_id": {
+          "$ref": "common.schema.json#/$defs/TypedId"
+        },
+        "kind": {
+          "const": "unrelate"
+        },
+        "logical_id": {
+          "$ref": "common.schema.json#/$defs/TypedId"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/Extensions"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RecordVerification": {
+      "type": "object",
+      "required": [
+        "op_id",
+        "kind",
+        "logical_id",
+        "version_id",
+        "verification"
+      ],
+      "properties": {
+        "op_id": {
+          "$ref": "common.schema.json#/$defs/TypedId"
+        },
+        "kind": {
+          "const": "record-verification"
+        },
+        "logical_id": {
+          "$ref": "common.schema.json#/$defs/TypedId"
+        },
+        "version_id": {
+          "$ref": "common.schema.json#/$defs/Sha256Digest"
+        },
+        "verification": {
+          "$ref": "verification-result.schema.json"
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/Extensions"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RecordDecision": {
+      "type": "object",
+      "required": [
+        "op_id",
+        "kind",
+        "logical_id",
+        "version_id",
+        "decision"
+      ],
+      "properties": {
+        "op_id": {
+          "$ref": "common.schema.json#/$defs/TypedId"
+        },
+        "kind": {
+          "const": "record-decision"
+        },
+        "logical_id": {
+          "$ref": "common.schema.json#/$defs/TypedId"
+        },
+        "version_id": {
+          "$ref": "common.schema.json#/$defs/Sha256Digest"
+        },
+        "decision": {
+          "$ref": "decision-record.schema.json"
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/Extensions"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MergeBranch": {
+      "type": "object",
+      "required": [
+        "op_id",
+        "kind",
+        "branch_id",
+        "parent_heads",
+        "conflict_ids"
+      ],
+      "properties": {
+        "op_id": {
+          "$ref": "common.schema.json#/$defs/TypedId"
+        },
+        "kind": {
+          "const": "merge-branch"
+        },
+        "branch_id": {
+          "$ref": "common.schema.json#/$defs/TypedId"
+        },
+        "parent_heads": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "branch_id",
+              "revision",
+              "snapshot_hash"
+            ],
+            "properties": {
+              "branch_id": {
+                "$ref": "common.schema.json#/$defs/TypedId"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "snapshot_hash": {
+                "$ref": "common.schema.json#/$defs/Sha256Digest"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "conflict_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/TypedId"
+          },
+          "uniqueItems": true
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/Extensions"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

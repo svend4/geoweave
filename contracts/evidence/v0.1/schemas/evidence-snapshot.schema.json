@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence-snapshot.schema.json",
+  "title": "Materialized EvidenceSnapshot",
+  "type": "object",
+  "required": [
+    "schema",
+    "project_id",
+    "branch_id",
+    "revision",
+    "parent_snapshot_hashes",
+    "object_heads",
+    "retired_logical_ids",
+    "created_at",
+    "security"
+  ],
+  "properties": {
+    "schema": {
+      "const": "evidence-snapshot/0.1"
+    },
+    "project_id": {
+      "$ref": "common.schema.json#/$defs/TypedId"
+    },
+    "branch_id": {
+      "$ref": "common.schema.json#/$defs/TypedId"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "parent_snapshot_hashes": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Sha256Digest"
+      },
+      "uniqueItems": true
+    },
+    "object_heads": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9._-]*:.+$"
+      },
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/Sha256Digest"
+      }
+    },
+    "retired_logical_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/TypedId"
+      },
+      "uniqueItems": true
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/Rfc3339"
+    },
+    "security": {
+      "$ref": "common.schema.json#/$defs/SecurityContext"
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "additionalProperties": false
+}

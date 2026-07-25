@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status_definition": {
+    "charter": "Documentation and evaluation design only",
+    "prototype": "A bounded vertical slice exists",
+    "extractable": "All repository extraction gates are satisfied",
+    "external": "The implementation lives in an independent repository"
+  },
+  "projects": [
+    {
+      "id": "heritageweave",
+      "name": "HeritageWeave",
+      "summary": "Evidence-aware reconstruction of manuscripts, drawings, archives, and mosaics.",
+      "status": "prototype",
+      "path": "incubator/heritageweave",
+      "planned_repository": "svend4/heritageweave",
+      "wave": "1"
+    },
+    {
+      "id": "incidentweave",
+      "name": "IncidentWeave",
+      "summary": "Versioned temporal and causal reconstruction of incidents.",
+      "status": "charter",
+      "path": "incubator/incidentweave",
+      "planned_repository": "svend4/incidentweave",
+      "wave": "1"
+    },
+    {
+      "id": "systemweave",
+      "name": "SystemWeave",
+      "summary": "Evidence-backed reconstruction of software and infrastructure architecture.",
+      "status": "charter",
+      "path": "incubator/systemweave",
+      "planned_repository": "svend4/systemweave",
+      "wave": "2"
+    },
+    {
+      "id": "artifactweave",
+      "name": "ArtifactWeave",
+      "summary": "Hypothesis-preserving assembly of physical and archaeological fragments.",
+      "status": "charter",
+      "path": "incubator/artifactweave",
+      "planned_repository": "svend4/artifactweave",
+      "wave": "2"
+    },
+    {
+      "id": "twinweave",
+      "name": "TwinWeave",
+      "summary": "Evidence-resolved alignment of scans, sensors, and digital twins.",
+      "status": "charter",
+      "path": "incubator/twinweave",
+      "planned_repository": "svend4/twinweave",
+      "wave": "2"
+    },
+    {
+      "id": "knowledgeweave",
+      "name": "KnowledgeWeave",
+      "summary": "A provenance-rich graph that preserves competing versions of claims.",
+      "status": "charter",
+      "path": "incubator/knowledgeweave",
+      "planned_repository": "svend4/knowledgeweave",
+      "wave": "2"
+    },
+    {
+      "id": "cadweave",
+      "name": "CADWeave",
+      "summary": "Low-bandwidth collaborative parametric CAD using semantic intent deltas.",
+      "status": "charter",
+      "path": "incubator/cadweave",
+      "planned_repository": "svend4/cadweave",
+      "wave": "2"
+    },
+    {
+      "id": "evidenceweave",
+      "name": "EvidenceWeave",
+      "summary": "Signed and policy-aware evidence management with chain of custody.",
+      "status": "charter",
+      "path": "incubator/evidenceweave",
+      "planned_repository": "svend4/evidenceweave",
+      "wave": "3"
+    },
+    {
+      "id": "bioweave",
+      "name": "BioWeave",
+      "summary": "Research-only evidence-aware microscopy and pathology image assembly.",
+      "status": "charter",
+      "path": "incubator/bioweave",
+      "planned_repository": "svend4/bioweave",
+      "wave": "3"
+    },
+    {
+      "id": "worldweave",
+      "name": "WorldWeave",
+      "summary": "Constraint-certified and replayable generative worlds.",
+      "status": "charter",
+      "path": "incubator/worldweave",
+      "planned_repository": "svend4/worldweave",
+      "wave": "labs"
+    },
+    {
+      "id": "researchweave",
+      "name": "ResearchWeave",
+      "summary": "Reproducible links between scientific claims, protocols, data, code, and replications.",
+      "status": "charter",
+      "path": "incubator/researchweave",
+      "planned_repository": "svend4/researchweave",
+      "wave": "2",
+      "subprojects_path": "incubator/researchweave/SUBPROJECTS.md"
+    },
+    {
+      "id": "modelweave",
+      "name": "ModelWeave",
+      "summary": "Evidence-backed lineage, evaluation, risk, and deployment decisions for ML models.",
+      "status": "charter",
+      "path": "incubator/modelweave",
+      "planned_repository": "svend4/modelweave",
+      "wave": "2",
+      "subprojects_path": "incubator/modelweave/SUBPROJECTS.md"
+    },
+    {
+      "id": "argumentweave",
+      "name": "ArgumentWeave",
+      "summary": "Versioned argument maps with sources, objections, and branching assumptions.",
+      "status": "charter",
+      "path": "incubator/argumentweave",
+      "planned_repository": "svend4/argumentweave",
+      "wave": "1",
+      "subprojects_path": "incubator/argumentweave/SUBPROJECTS.md"
+    },
+    {
+      "id": "supplyweave",
+      "name": "SupplyWeave",
+      "summary": "Selective and evidence-aware traceability for supply chains and recalls.",
+      "status": "charter",
+      "path": "incubator/supplyweave",
+      "planned_repository": "svend4/supplyweave",
+      "wave": "3",
+      "subprojects_path": "incubator/supplyweave/SUBPROJECTS.md"
+    },
+    {
+      "id": "policyweave",
+      "name": "PolicyWeave",
+      "summary": "Versioned policy-to-control-to-evidence impact and gap analysis.",
+      "status": "charter",
+      "path": "incubator/policyweave",
+      "planned_repository": "svend4/policyweave",
+      "wave": "3",
+      "subprojects_path": "incubator/policyweave/SUBPROJECTS.md"
+    }
+  ]
+}

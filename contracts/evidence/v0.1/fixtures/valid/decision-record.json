@@ -1,0 +1,19 @@
+{
+  "schema": "decision-record/0.1",
+  "decision_id": "decision:demo-accept",
+  "target": {
+    "kind": "hypothesis",
+    "id": "hypothesis:demo-main"
+  },
+  "action": "accept",
+  "actor": {
+    "actor_id": "actor:demo-curator",
+    "kind": "human",
+    "role": "reviewer"
+  },
+  "rationale": "Accepted for the synthetic conformance fixture only.",
+  "policy_refs": [
+    "demo-policy/1.0"
+  ],
+  "decided_at": "2026-07-24T12:06:00Z"
+}

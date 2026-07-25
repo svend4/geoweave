@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verification-result.schema.json",
+  "title": "VerificationResult",
+  "type": "object",
+  "required": [
+    "schema",
+    "verification_id",
+    "verifier",
+    "input_version_ids",
+    "status",
+    "measurements",
+    "ran_at",
+    "output_hash"
+  ],
+  "properties": {
+    "schema": {
+      "const": "verification-result/0.1"
+    },
+    "verification_id": {
+      "$ref": "common.schema.json#/$defs/TypedId"
+    },
+    "verifier": {
+      "$ref": "common.schema.json#/$defs/AlgorithmRun"
+    },
+    "input_version_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Sha256Digest"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "fail",
+        "unavailable",
+        "error"
+      ]
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Measurement"
+      }
+    },
+    "thresholds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "measurement",
+          "operator",
+          "value",
+          "unit",
+          "policy_version"
+        ],
+        "properties": {
+          "measurement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operator": {
+            "enum": [
+              "<",
+              "<=",
+              "=",
+              ">=",
+              ">"
+            ]
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "policy_version": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "diagnostic_artifact_id": {
+      "$ref": "common.schema.json#/$defs/TypedId"
+    },
+    "ran_at": {
+      "$ref": "common.schema.json#/$defs/Rfc3339"
+    },
+    "output_hash": {
+      "$ref": "common.schema.json#/$defs/Sha256Digest"
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "additionalProperties": false
+}

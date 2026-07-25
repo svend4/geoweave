@@ -1,0 +1,183 @@
+{
+  "contract_version": "0.1.0",
+  "json_schema_draft": "2020-12",
+  "cases": [
+    {
+      "id": "valid-source-artifact",
+      "path": "fixtures/valid/source-artifact.json",
+      "schema": "schemas/source-artifact.schema.json",
+      "expectation": "valid"
+    },
+    {
+      "id": "valid-source-artifact-extension",
+      "path": "fixtures/valid/source-artifact-extension.json",
+      "schema": "schemas/source-artifact.schema.json",
+      "expectation": "valid",
+      "conformance": "extension-roundtrip"
+    },
+    {
+      "id": "valid-observation",
+      "path": "fixtures/valid/observation.json",
+      "schema": "schemas/observation.schema.json",
+      "expectation": "valid"
+    },
+    {
+      "id": "valid-claim",
+      "path": "fixtures/valid/claim.json",
+      "schema": "schemas/claim.schema.json",
+      "expectation": "valid"
+    },
+    {
+      "id": "valid-evidence-link",
+      "path": "fixtures/valid/evidence-link.json",
+      "schema": "schemas/evidence-link.schema.json",
+      "expectation": "valid"
+    },
+    {
+      "id": "valid-confidence",
+      "path": "fixtures/valid/confidence-statement.json",
+      "schema": "schemas/confidence-statement.schema.json",
+      "expectation": "valid"
+    },
+    {
+      "id": "valid-verification",
+      "path": "fixtures/valid/verification-result.json",
+      "schema": "schemas/verification-result.schema.json",
+      "expectation": "valid"
+    },
+    {
+      "id": "valid-verifier-unavailable",
+      "path": "fixtures/valid/verification-unavailable.json",
+      "schema": "schemas/verification-result.schema.json",
+      "expectation": "valid",
+      "conformance": "unavailable-not-fail"
+    },
+    {
+      "id": "valid-hypothesis",
+      "path": "fixtures/valid/hypothesis-branch.json",
+      "schema": "schemas/hypothesis-branch.schema.json",
+      "expectation": "valid"
+    },
+    {
+      "id": "valid-decision",
+      "path": "fixtures/valid/decision-record.json",
+      "schema": "schemas/decision-record.schema.json",
+      "expectation": "valid"
+    },
+    {
+      "id": "valid-snapshot-initial",
+      "path": "fixtures/valid/evidence-snapshot-initial.json",
+      "schema": "schemas/evidence-snapshot.schema.json",
+      "expectation": "valid"
+    },
+    {
+      "id": "valid-snapshot-result",
+      "path": "fixtures/valid/evidence-snapshot-result.json",
+      "schema": "schemas/evidence-snapshot.schema.json",
+      "expectation": "valid"
+    },
+    {
+      "id": "valid-delta",
+      "path": "fixtures/valid/evidence-delta.json",
+      "schema": "schemas/evidence-delta.schema.json",
+      "expectation": "valid"
+    },
+    {
+      "id": "valid-merge-delta",
+      "path": "fixtures/valid/evidence-delta-merge.json",
+      "schema": "schemas/evidence-delta.schema.json",
+      "expectation": "valid",
+      "conformance": "branch-conflict-preserved"
+    },
+    {
+      "id": "valid-bundle",
+      "path": "fixtures/valid/evidence-bundle-manifest.json",
+      "schema": "schemas/evidence-bundle-manifest.schema.json",
+      "expectation": "valid"
+    },
+    {
+      "id": "invalid-confidence-calibration",
+      "path": "fixtures/invalid/confidence-probability-no-calibration.json",
+      "schema": "schemas/confidence-statement.schema.json",
+      "expectation": "schema-invalid",
+      "expected_error": "E_SCHEMA"
+    },
+    {
+      "id": "invalid-verification-status",
+      "path": "fixtures/invalid/verification-unknown-status.json",
+      "schema": "schemas/verification-result.schema.json",
+      "expectation": "schema-invalid",
+      "expected_error": "E_SCHEMA"
+    },
+    {
+      "id": "invalid-delta-result-field",
+      "path": "fixtures/invalid/delta-missing-result-hash.json",
+      "schema": "schemas/evidence-delta.schema.json",
+      "expectation": "schema-invalid",
+      "expected_error": "E_SCHEMA"
+    },
+    {
+      "id": "invalid-mutable-source",
+      "path": "fixtures/invalid/source-artifact-mutable.json",
+      "schema": "schemas/source-artifact.schema.json",
+      "expectation": "schema-invalid",
+      "expected_error": "E_SCHEMA"
+    },
+    {
+      "id": "invalid-bundle-traversal",
+      "path": "fixtures/invalid/bundle-path-traversal.json",
+      "schema": "schemas/evidence-bundle-manifest.schema.json",
+      "expectation": "schema-invalid",
+      "expected_error": "E_SCHEMA"
+    },
+    {
+      "id": "semantic-stale-base",
+      "path": "fixtures/invalid/semantic-stale-base.json",
+      "schema": "schemas/evidence-delta.schema.json",
+      "expectation": "semantic-invalid",
+      "expected_error": "E_STALE_BASE"
+    },
+    {
+      "id": "semantic-missing-reference",
+      "path": "fixtures/invalid/semantic-missing-reference.json",
+      "schema": "schemas/evidence-link.schema.json",
+      "expectation": "semantic-invalid",
+      "expected_error": "E_REFERENCE"
+    },
+    {
+      "id": "semantic-delta-id-reuse",
+      "path": "fixtures/invalid/semantic-delta-id-reuse.json",
+      "expectation": "semantic-invalid",
+      "expected_error": "E_DELTA_ID_REUSE"
+    },
+    {
+      "id": "semantic-security-downgrade",
+      "path": "fixtures/invalid/semantic-security-downgrade.json",
+      "expectation": "semantic-invalid",
+      "expected_error": "E_SECURITY_DOWNGRADE"
+    },
+    {
+      "id": "semantic-result-hash",
+      "path": "fixtures/invalid/semantic-result-hash-mismatch.json",
+      "schema": "schemas/evidence-delta.schema.json",
+      "expectation": "semantic-invalid",
+      "expected_error": "E_REPLAY_RESULT"
+    },
+    {
+      "id": "canonical-basic",
+      "path": "fixtures/canonical-json/basic.json",
+      "expectation": "conformance"
+    },
+    {
+      "id": "replay-basic",
+      "path": "fixtures/replay/basic-flow.json",
+      "expectation": "conformance"
+    },
+    {
+      "id": "bundle-basic-integrity",
+      "path": "fixtures/bundle/basic/manifest.json",
+      "schema": "schemas/evidence-bundle-manifest.schema.json",
+      "expectation": "conformance"
+    }
+  ]
+}

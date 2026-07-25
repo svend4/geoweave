@@ -1,0 +1,19 @@
+{
+  "schema": "evidence-snapshot/0.1",
+  "project_id": "project:demo-contract",
+  "branch_id": "branch:main",
+  "revision": 0,
+  "parent_snapshot_hashes": [],
+  "object_heads": {
+    "artifact:demo-source": "sha256:1cbfe54a6b002714e75b42c947c5f05eef05a9d3e139c368f4c8339b332eab8b",
+    "observation:demo-limit": "sha256:f866fd74ffae87c189ec04b238fdd8b5fc04ca6f134fe2ff9b9b696c8288080c"
+  },
+  "retired_logical_ids": [],
+  "created_at": "2026-07-24T12:01:30Z",
+  "security": {
+    "classification": "public",
+    "labels": [
+      "fixture"
+    ]
+  }
+}

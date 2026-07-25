@@ -1,0 +1,37 @@
+{
+  "schema": "confidence-statement/0.1",
+  "confidence_id": "confidence:demo-link",
+  "target": {
+    "kind": "evidence-link",
+    "id": "link:demo-observation-claim"
+  },
+  "kind": "probability",
+  "value": 0.82,
+  "coverage": 0.9,
+  "calibration": {
+    "method": "isotonic",
+    "dataset_digest": "sha256:1110d16494c464e49a715b8dffd5c6c3212e34cb70375fa71c044942e3d9c1bf",
+    "version": "1.0.0",
+    "sample_size": 100,
+    "metrics": [
+      {
+        "name": "brier",
+        "value": 0.12,
+        "unit": "1"
+      },
+      {
+        "name": "ece",
+        "value": 0.04,
+        "unit": "1"
+      }
+    ]
+  },
+  "applicability": {
+    "domain": "synthetic-fixture",
+    "cohort": "demo-v1"
+  },
+  "dependency_assumptions": [
+    "single independent source"
+  ],
+  "created_at": "2026-07-24T12:03:00Z"
+}

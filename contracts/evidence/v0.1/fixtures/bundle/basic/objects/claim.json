@@ -1,0 +1,28 @@
+{
+  "schema": "claim/0.1",
+  "claim_id": "claim:demo-temperature-limit",
+  "subject": {
+    "namespace": "demo",
+    "type_uri": "urn:demo:component",
+    "id": "pump-1"
+  },
+  "predicate": "has-temperature-limit",
+  "object": {
+    "literal": "80",
+    "datatype": "decimal",
+    "unit": "Cel"
+  },
+  "modality": "asserted",
+  "claimant": {
+    "actor_id": "actor:demo-service",
+    "kind": "service",
+    "role": "extractor"
+  },
+  "created_at": "2026-07-24T12:02:00Z",
+  "security": {
+    "classification": "public",
+    "labels": [
+      "fixture"
+    ]
+  }
+}

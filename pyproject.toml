@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geoweave-evidence-atlas"
+version = "0.1.0"
+description = "Evidence-aware fragment assembly with semantic map snapshots and deltas."
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+]
+classifiers = [
+  "License :: OSI Approved :: GNU Affero General Public License v3",
+]
+
+[project.scripts]
+geoweave = "geoweave.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

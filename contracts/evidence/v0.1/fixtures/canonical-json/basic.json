@@ -1,0 +1,18 @@
+{
+  "case_id": "canonical-basic",
+  "domain": "evidence-contracts/0.1/conformance-basic",
+  "input": {
+    "z": [
+      3,
+      2,
+      1
+    ],
+    "a": {
+      "y": true,
+      "x": "é"
+    },
+    "n": null
+  },
+  "expected_canonical": "{\"a\":{\"x\":\"é\",\"y\":true},\"n\":null,\"z\":[3,2,1]}",
+  "expected_hash": "sha256:3a48f9a6a30e22f7b2c929c3073d4659c6a2d1b3d3e6003e1a5df9d2c02d355f"
+}

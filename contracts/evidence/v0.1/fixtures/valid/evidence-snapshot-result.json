@@ -1,0 +1,27 @@
+{
+  "schema": "evidence-snapshot/0.1",
+  "project_id": "project:demo-contract",
+  "branch_id": "branch:main",
+  "revision": 1,
+  "parent_snapshot_hashes": [
+    "sha256:4506235eb1f32e8d9a27c31b4f45d11228f7a10cdd738b41358d2b82925af3a7"
+  ],
+  "object_heads": {
+    "artifact:demo-source": "sha256:1cbfe54a6b002714e75b42c947c5f05eef05a9d3e139c368f4c8339b332eab8b",
+    "observation:demo-limit": "sha256:f866fd74ffae87c189ec04b238fdd8b5fc04ca6f134fe2ff9b9b696c8288080c",
+    "claim:demo-temperature-limit": "sha256:e17573a01998d114461e27799023d5203096f559d6d4e4461149c17203f45463",
+    "link:demo-observation-claim": "sha256:510a3d0c5f7c4765e60768987943e60f169d0b5db554ec781abb986077ff38ac",
+    "confidence:demo-link": "sha256:3728d1ff19105d310ae31d69e2f1d6f8688e1b48b20154d6670bf7ecab214fec",
+    "verification:demo-link": "sha256:33f7885caa9e22206141830606139f76c73755e074720dda88144b91acc73dc9",
+    "hypothesis:demo-main": "sha256:745b80d0a34136dbcbed8f71384ae05a155fd47a41546f9c847b52109386bd2a",
+    "decision:demo-accept": "sha256:64f6984bb64dad75a78adb31121110b474e67fa48b80a323de06f7e6ca81a57f"
+  },
+  "retired_logical_ids": [],
+  "created_at": "2026-07-24T12:07:00Z",
+  "security": {
+    "classification": "public",
+    "labels": [
+      "fixture"
+    ]
+  }
+}

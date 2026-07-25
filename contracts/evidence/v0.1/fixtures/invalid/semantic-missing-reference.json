@@ -1,0 +1,36 @@
+{
+  "schema": "evidence-link/0.1",
+  "link_id": "link:demo-observation-claim",
+  "source": {
+    "kind": "observation",
+    "id": "observation:missing"
+  },
+  "target": {
+    "kind": "claim",
+    "id": "claim:demo-temperature-limit"
+  },
+  "polarity": "supports",
+  "contribution": "The selected source span states the claimed limit.",
+  "method": {
+    "algorithm_id": "demo-extractor",
+    "version": "1.0.0",
+    "implementation_digest": "sha256:78b786e153708b23aa476081fb2ee156f52b67e2482472b71d873dfc4fa02113",
+    "parameters_digest": "sha256:272035617f5d817145c340c8278848d688eddec4333e42fd93a3283a9aebf142",
+    "environment_digest": "sha256:8a7283feefaf048c8effb7e72e26e548ca0356c809dafe8e3fadce230488f584",
+    "reproducibility": "deterministic",
+    "run_id": "run:demo-extract-001"
+  },
+  "confidence_statement_id": "confidence:demo-link",
+  "selector": {
+    "source_span": {
+      "start": 0,
+      "end": 25
+    }
+  },
+  "security": {
+    "classification": "public",
+    "labels": [
+      "fixture"
+    ]
+  }
+}

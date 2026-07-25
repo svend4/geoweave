@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence-link.schema.json",
+  "title": "EvidenceLink",
+  "type": "object",
+  "required": [
+    "schema",
+    "link_id",
+    "source",
+    "target",
+    "polarity",
+    "contribution",
+    "method",
+    "security"
+  ],
+  "properties": {
+    "schema": {
+      "const": "evidence-link/0.1"
+    },
+    "link_id": {
+      "$ref": "common.schema.json#/$defs/TypedId"
+    },
+    "source": {
+      "$ref": "common.schema.json#/$defs/ObjectRef"
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/ObjectRef"
+    },
+    "polarity": {
+      "enum": [
+        "supports",
+        "contradicts",
+        "qualifies",
+        "derived-from"
+      ]
+    },
+    "contribution": {
+      "type": "string",
+      "minLength": 1
+    },
+    "method": {
+      "$ref": "common.schema.json#/$defs/AlgorithmRun"
+    },
+    "confidence_statement_id": {
+      "$ref": "common.schema.json#/$defs/TypedId"
+    },
+    "selector": {
+      "type": "object"
+    },
+    "security": {
+      "$ref": "common.schema.json#/$defs/SecurityContext"
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "additionalProperties": false
+}

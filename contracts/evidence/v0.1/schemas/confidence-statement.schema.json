@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "confidence-statement.schema.json",
+  "title": "ConfidenceStatement",
+  "type": "object",
+  "required": [
+    "schema",
+    "confidence_id",
+    "target",
+    "kind",
+    "coverage",
+    "applicability",
+    "created_at"
+  ],
+  "properties": {
+    "schema": {
+      "const": "confidence-statement/0.1"
+    },
+    "confidence_id": {
+      "$ref": "common.schema.json#/$defs/TypedId"
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/ObjectRef"
+    },
+    "kind": {
+      "enum": [
+        "raw-score",
+        "ordinal",
+        "probability",
+        "likelihood-ratio",
+        "interval"
+      ]
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ]
+    },
+    "interval": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "coverage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "calibration": {
+      "type": "object",
+      "required": [
+        "method",
+        "dataset_digest",
+        "version",
+        "sample_size",
+        "metrics"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_digest": {
+          "$ref": "common.schema.json#/$defs/Sha256Digest"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sample_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Measurement"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "applicability": {
+      "type": "object",
+      "required": [
+        "domain"
+      ],
+      "properties": {
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cohort": {
+          "type": "string",
+          "minLength": 1
+        },
+        "valid_through": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        }
+      },
+      "additionalProperties": false
+    },
+    "dependency_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/Rfc3339"
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "probability"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "value",
+          "calibration"
+        ],
+        "properties": {
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "interval"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "interval"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": false
+}

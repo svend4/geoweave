@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence-delta.schema.json",
+  "title": "Proof-carrying EvidenceDelta",
+  "type": "object",
+  "required": [
+    "schema",
+    "delta_id",
+    "project_id",
+    "branch_id",
+    "parents",
+    "new_revision",
+    "operations",
+    "affected_claim_ids",
+    "source_artifact_digests",
+    "producer",
+    "verification_result_ids",
+    "created_at",
+    "result_snapshot_hash",
+    "security",
+    "signature"
+  ],
+  "properties": {
+    "schema": {
+      "const": "evidence-delta/0.1"
+    },
+    "delta_id": {
+      "$ref": "common.schema.json#/$defs/TypedId"
+    },
+    "project_id": {
+      "$ref": "common.schema.json#/$defs/TypedId"
+    },
+    "branch_id": {
+      "$ref": "common.schema.json#/$defs/TypedId"
+    },
+    "parents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "branch_id",
+          "revision",
+          "snapshot_hash"
+        ],
+        "properties": {
+          "branch_id": {
+            "$ref": "common.schema.json#/$defs/TypedId"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "snapshot_hash": {
+            "$ref": "common.schema.json#/$defs/Sha256Digest"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "new_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "$ref": "operation.schema.json"
+      },
+      "minItems": 1
+    },
+    "affected_claim_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/TypedId"
+      },
+      "uniqueItems": true
+    },
+    "source_artifact_digests": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Sha256Digest"
+      },
+      "uniqueItems": true
+    },
+    "producer": {
+      "$ref": "common.schema.json#/$defs/AlgorithmRun"
+    },
+    "verification_result_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/TypedId"
+      },
+      "uniqueItems": true
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/Rfc3339"
+    },
+    "result_snapshot_hash": {
+      "$ref": "common.schema.json#/$defs/Sha256Digest"
+    },
+    "authorization": {
+      "type": "object",
+      "required": [
+        "policy_ref",
+        "outcome"
+      ],
+      "properties": {
+        "policy_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "enum": [
+            "allow",
+            "deny",
+            "abstain"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "security": {
+      "$ref": "common.schema.json#/$defs/SecurityContext"
+    },
+    "signature": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "algorithm",
+            "key_id",
+            "signed_hash",
+            "value"
+          ],
+          "properties": {
+            "algorithm": {
+              "type": "string",
+              "minLength": 1
+            },
+            "key_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "signed_hash": {
+              "$ref": "common.schema.json#/$defs/Sha256Digest"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "additionalProperties": false
+}

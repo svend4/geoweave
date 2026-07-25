@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source-artifact.schema.json",
+  "title": "SourceArtifact",
+  "type": "object",
+  "required": [
+    "schema",
+    "artifact_id",
+    "content_hash",
+    "media_type",
+    "byte_size",
+    "storage_ref",
+    "provenance",
+    "security"
+  ],
+  "properties": {
+    "schema": {
+      "const": "source-artifact/0.1"
+    },
+    "artifact_id": {
+      "$ref": "common.schema.json#/$defs/TypedId"
+    },
+    "content_hash": {
+      "$ref": "common.schema.json#/$defs/Sha256Digest"
+    },
+    "media_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "byte_size": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "storage_ref": {
+      "type": "object",
+      "required": [
+        "uri",
+        "immutable"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "immutable": {
+          "const": true
+        },
+        "encryption_key_scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "acquired_at",
+        "actor",
+        "source_description"
+      ],
+      "properties": {
+        "acquired_at": {
+          "$ref": "common.schema.json#/$defs/Rfc3339"
+        },
+        "actor": {
+          "$ref": "common.schema.json#/$defs/Actor"
+        },
+        "source_description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chain_of_custody_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/TypedId"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "security": {
+      "$ref": "common.schema.json#/$defs/SecurityContext"
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/Extensions"
+    }
+  },
+  "additionalProperties": false
+}

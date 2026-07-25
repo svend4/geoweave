@@ -1,0 +1,71 @@
+{
+  "schema": "evidence-delta/0.1",
+  "delta_id": "delta:demo-merge-001",
+  "project_id": "project:demo-contract",
+  "branch_id": "branch:merged",
+  "parents": [
+    {
+      "branch_id": "branch:main",
+      "revision": 1,
+      "snapshot_hash": "sha256:5eec061c3a26f8753615d8ae40cf773572a7e97244075c2eb11b22d6d69dadf4"
+    },
+    {
+      "branch_id": "branch:alternative",
+      "revision": 1,
+      "snapshot_hash": "sha256:0804b82aa0b8e8f996aca9f35fde16a3b5b40dacccf67ec0a0ccd6581eb49d2c"
+    }
+  ],
+  "new_revision": 2,
+  "operations": [
+    {
+      "op_id": "op:merge-branches",
+      "kind": "merge-branch",
+      "branch_id": "branch:merged",
+      "parent_heads": [
+        {
+          "branch_id": "branch:main",
+          "revision": 1,
+          "snapshot_hash": "sha256:5eec061c3a26f8753615d8ae40cf773572a7e97244075c2eb11b22d6d69dadf4"
+        },
+        {
+          "branch_id": "branch:alternative",
+          "revision": 1,
+          "snapshot_hash": "sha256:0804b82aa0b8e8f996aca9f35fde16a3b5b40dacccf67ec0a0ccd6581eb49d2c"
+        }
+      ],
+      "conflict_ids": [
+        "conflict:demo-temperature-limit"
+      ]
+    }
+  ],
+  "affected_claim_ids": [
+    "claim:demo-temperature-limit"
+  ],
+  "source_artifact_digests": [
+    "sha256:407b14154ed76fef94099ecb821dae5d85f621d9587f3fac0d2a29429d259b9b"
+  ],
+  "producer": {
+    "algorithm_id": "demo-extractor",
+    "version": "1.0.0",
+    "implementation_digest": "sha256:78b786e153708b23aa476081fb2ee156f52b67e2482472b71d873dfc4fa02113",
+    "parameters_digest": "sha256:272035617f5d817145c340c8278848d688eddec4333e42fd93a3283a9aebf142",
+    "environment_digest": "sha256:8a7283feefaf048c8effb7e72e26e548ca0356c809dafe8e3fadce230488f584",
+    "reproducibility": "deterministic",
+    "run_id": "run:demo-extract-001"
+  },
+  "verification_result_ids": [],
+  "created_at": "2026-07-24T12:09:00Z",
+  "result_snapshot_hash": "sha256:a6c6cfebb574ce763a4c6f010e31330684a518f0234b0acb07c51bee7a12c48b",
+  "authorization": {
+    "policy_ref": "demo-authorization/1.0",
+    "outcome": "allow",
+    "reason": "Synthetic merge fixture"
+  },
+  "security": {
+    "classification": "public",
+    "labels": [
+      "fixture"
+    ]
+  },
+  "signature": null
+}

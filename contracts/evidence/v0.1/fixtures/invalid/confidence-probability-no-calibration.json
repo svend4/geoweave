@@ -1,0 +1,19 @@
+{
+  "schema": "confidence-statement/0.1",
+  "confidence_id": "confidence:demo-link",
+  "target": {
+    "kind": "evidence-link",
+    "id": "link:demo-observation-claim"
+  },
+  "kind": "probability",
+  "value": 0.82,
+  "coverage": 0.9,
+  "applicability": {
+    "domain": "synthetic-fixture",
+    "cohort": "demo-v1"
+  },
+  "dependency_assumptions": [
+    "single independent source"
+  ],
+  "created_at": "2026-07-24T12:03:00Z"
+}

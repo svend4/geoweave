@@ -1,0 +1,153 @@
+{
+  "schema": "org.svend4.heritageweave/synthetic-ground-truth/0.1",
+  "dataset_id": "heritageweave-synthetic-grid-4x3-v1",
+  "coordinate_convention": {
+    "vector": "column",
+    "mapping": "fragment-local-to-document",
+    "pixel_coordinates": "pixel-center",
+    "matrix_layout": "row-major",
+    "normalization": "h33-equals-1"
+  },
+  "expected_counts": {
+    "fragments": 12,
+    "placements": 12,
+    "seams": 17
+  },
+  "placements": [
+    {
+      "fragment_id": "fragment:r1c1",
+      "homography": [[1, 0, -32], [0, 1, -32], [0, 0, 1]]
+    },
+    {
+      "fragment_id": "fragment:r1c2",
+      "homography": [[1, 0, 368], [0, 1, -32], [0, 0, 1]]
+    },
+    {
+      "fragment_id": "fragment:r1c3",
+      "homography": [[1, 0, 768], [0, 1, -32], [0, 0, 1]]
+    },
+    {
+      "fragment_id": "fragment:r1c4",
+      "homography": [[1, 0, 1168], [0, 1, -32], [0, 0, 1]]
+    },
+    {
+      "fragment_id": "fragment:r2c1",
+      "homography": [[1, 0, -32], [0, 1, 368], [0, 0, 1]]
+    },
+    {
+      "fragment_id": "fragment:r2c2",
+      "homography": [[1, 0, 368], [0, 1, 368], [0, 0, 1]]
+    },
+    {
+      "fragment_id": "fragment:r2c3",
+      "homography": [[1, 0, 768], [0, 1, 368], [0, 0, 1]]
+    },
+    {
+      "fragment_id": "fragment:r2c4",
+      "homography": [[1, 0, 1168], [0, 1, 368], [0, 0, 1]]
+    },
+    {
+      "fragment_id": "fragment:r3c1",
+      "homography": [[1, 0, -32], [0, 1, 768], [0, 0, 1]]
+    },
+    {
+      "fragment_id": "fragment:r3c2",
+      "homography": [[1, 0, 368], [0, 1, 768], [0, 0, 1]]
+    },
+    {
+      "fragment_id": "fragment:r3c3",
+      "homography": [[1, 0, 768], [0, 1, 768], [0, 0, 1]]
+    },
+    {
+      "fragment_id": "fragment:r3c4",
+      "homography": [[1, 0, 1168], [0, 1, 768], [0, 0, 1]]
+    }
+  ],
+  "seams": [
+    {
+      "seam_id": "seam:r1c1-east--r1c2-west",
+      "orientation": "horizontal",
+      "interfaces": ["interface:r1c1:i02", "interface:r1c2:i04"]
+    },
+    {
+      "seam_id": "seam:r1c2-east--r1c3-west",
+      "orientation": "horizontal",
+      "interfaces": ["interface:r1c2:i02", "interface:r1c3:i04"]
+    },
+    {
+      "seam_id": "seam:r1c3-east--r1c4-west",
+      "orientation": "horizontal",
+      "interfaces": ["interface:r1c3:i02", "interface:r1c4:i04"]
+    },
+    {
+      "seam_id": "seam:r2c1-east--r2c2-west",
+      "orientation": "horizontal",
+      "interfaces": ["interface:r2c1:i02", "interface:r2c2:i04"]
+    },
+    {
+      "seam_id": "seam:r2c2-east--r2c3-west",
+      "orientation": "horizontal",
+      "interfaces": ["interface:r2c2:i02", "interface:r2c3:i04"]
+    },
+    {
+      "seam_id": "seam:r2c3-east--r2c4-west",
+      "orientation": "horizontal",
+      "interfaces": ["interface:r2c3:i02", "interface:r2c4:i04"]
+    },
+    {
+      "seam_id": "seam:r3c1-east--r3c2-west",
+      "orientation": "horizontal",
+      "interfaces": ["interface:r3c1:i02", "interface:r3c2:i04"]
+    },
+    {
+      "seam_id": "seam:r3c2-east--r3c3-west",
+      "orientation": "horizontal",
+      "interfaces": ["interface:r3c2:i02", "interface:r3c3:i04"]
+    },
+    {
+      "seam_id": "seam:r3c3-east--r3c4-west",
+      "orientation": "horizontal",
+      "interfaces": ["interface:r3c3:i02", "interface:r3c4:i04"]
+    },
+    {
+      "seam_id": "seam:r1c1-south--r2c1-north",
+      "orientation": "vertical",
+      "interfaces": ["interface:r1c1:i03", "interface:r2c1:i01"]
+    },
+    {
+      "seam_id": "seam:r1c2-south--r2c2-north",
+      "orientation": "vertical",
+      "interfaces": ["interface:r1c2:i03", "interface:r2c2:i01"]
+    },
+    {
+      "seam_id": "seam:r1c3-south--r2c3-north",
+      "orientation": "vertical",
+      "interfaces": ["interface:r1c3:i03", "interface:r2c3:i01"]
+    },
+    {
+      "seam_id": "seam:r1c4-south--r2c4-north",
+      "orientation": "vertical",
+      "interfaces": ["interface:r1c4:i03", "interface:r2c4:i01"]
+    },
+    {
+      "seam_id": "seam:r2c1-south--r3c1-north",
+      "orientation": "vertical",
+      "interfaces": ["interface:r2c1:i03", "interface:r3c1:i01"]
+    },
+    {
+      "seam_id": "seam:r2c2-south--r3c2-north",
+      "orientation": "vertical",
+      "interfaces": ["interface:r2c2:i03", "interface:r3c2:i01"]
+    },
+    {
+      "seam_id": "seam:r2c3-south--r3c3-north",
+      "orientation": "vertical",
+      "interfaces": ["interface:r2c3:i03", "interface:r3c3:i01"]
+    },
+    {
+      "seam_id": "seam:r2c4-south--r3c4-north",
+      "orientation": "vertical",
+      "interfaces": ["interface:r2c4:i03", "interface:r3c4:i01"]
+    }
+  ]
+}

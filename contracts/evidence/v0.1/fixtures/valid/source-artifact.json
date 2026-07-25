@@ -1,0 +1,27 @@
+{
+  "schema": "source-artifact/0.1",
+  "artifact_id": "artifact:demo-source",
+  "content_hash": "sha256:407b14154ed76fef94099ecb821dae5d85f621d9587f3fac0d2a29429d259b9b",
+  "media_type": "text/plain",
+  "byte_size": 26,
+  "storage_ref": {
+    "uri": "urn:artifact:demo-source",
+    "immutable": true
+  },
+  "provenance": {
+    "acquired_at": "2026-07-24T12:00:00Z",
+    "actor": {
+      "actor_id": "actor:demo-curator",
+      "kind": "human",
+      "role": "reviewer"
+    },
+    "source_description": "Synthetic public conformance source",
+    "license": "CC0-1.0"
+  },
+  "security": {
+    "classification": "public",
+    "labels": [
+      "fixture"
+    ]
+  }
+}

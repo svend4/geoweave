@@ -1,0 +1,36 @@
+{
+  "schema": "verification-result/0.1",
+  "verification_id": "verification:demo-link",
+  "verifier": {
+    "algorithm_id": "demo-verifier",
+    "version": "1.0.0",
+    "implementation_digest": "sha256:60cd185493049562af2edc018f1ca7fb566f1ebca26f9e6fba2c8b76116dfc9b",
+    "parameters_digest": "sha256:2c50f20236e87c866b6530b596296a946d8e79e1ba60f8060c21327d27fdf538",
+    "environment_digest": "sha256:8a7283feefaf048c8effb7e72e26e548ca0356c809dafe8e3fadce230488f584",
+    "reproducibility": "deterministic",
+    "run_id": "run:demo-verify-001"
+  },
+  "input_version_ids": [
+    "sha256:e17573a01998d114461e27799023d5203096f559d6d4e4461149c17203f45463",
+    "sha256:510a3d0c5f7c4765e60768987943e60f169d0b5db554ec781abb986077ff38ac"
+  ],
+  "status": "unknown",
+  "measurements": [
+    {
+      "name": "contradictions",
+      "value": 0,
+      "unit": "count"
+    }
+  ],
+  "thresholds": [
+    {
+      "measurement": "contradictions",
+      "operator": "=",
+      "value": 0,
+      "unit": "count",
+      "policy_version": "demo-policy/1.0"
+    }
+  ],
+  "ran_at": "2026-07-24T12:04:00Z",
+  "output_hash": "sha256:bd2bdbf809a91a6dd6c8c3c0b554d6b3107b28ac14771b4cba95b840c3e3e693"
+}

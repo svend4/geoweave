@@ -1,0 +1,284 @@
+{
+  "schema": "evidence-delta/0.1",
+  "delta_id": "delta:demo-001",
+  "project_id": "project:demo-contract",
+  "branch_id": "branch:main",
+  "parents": [
+    {
+      "branch_id": "branch:main",
+      "revision": 0,
+      "snapshot_hash": "sha256:4506235eb1f32e8d9a27c31b4f45d11228f7a10cdd738b41358d2b82925af3a7"
+    }
+  ],
+  "new_revision": 1,
+  "operations": [
+    {
+      "op_id": "op:put-claim",
+      "kind": "put-version",
+      "logical_id": "claim:demo-temperature-limit",
+      "object_type": "claim",
+      "schema_ref": "claim/0.1",
+      "version_id": "sha256:e17573a01998d114461e27799023d5203096f559d6d4e4461149c17203f45463",
+      "value": {
+        "schema": "claim/0.1",
+        "claim_id": "claim:demo-temperature-limit",
+        "subject": {
+          "namespace": "demo",
+          "type_uri": "urn:demo:component",
+          "id": "pump-1"
+        },
+        "predicate": "has-temperature-limit",
+        "object": {
+          "literal": "80",
+          "datatype": "decimal",
+          "unit": "Cel"
+        },
+        "modality": "asserted",
+        "claimant": {
+          "actor_id": "actor:demo-service",
+          "kind": "service",
+          "role": "extractor"
+        },
+        "created_at": "2026-07-24T12:02:00Z",
+        "security": {
+          "classification": "public",
+          "labels": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "op_id": "op:relate-link",
+      "kind": "relate",
+      "logical_id": "link:demo-observation-claim",
+      "version_id": "sha256:510a3d0c5f7c4765e60768987943e60f169d0b5db554ec781abb986077ff38ac",
+      "relation": {
+        "schema": "evidence-link/0.1",
+        "link_id": "link:demo-observation-claim",
+        "source": {
+          "kind": "observation",
+          "id": "observation:demo-limit"
+        },
+        "target": {
+          "kind": "claim",
+          "id": "claim:demo-temperature-limit"
+        },
+        "polarity": "supports",
+        "contribution": "The selected source span states the claimed limit.",
+        "method": {
+          "algorithm_id": "demo-extractor",
+          "version": "1.0.0",
+          "implementation_digest": "sha256:78b786e153708b23aa476081fb2ee156f52b67e2482472b71d873dfc4fa02113",
+          "parameters_digest": "sha256:272035617f5d817145c340c8278848d688eddec4333e42fd93a3283a9aebf142",
+          "environment_digest": "sha256:8a7283feefaf048c8effb7e72e26e548ca0356c809dafe8e3fadce230488f584",
+          "reproducibility": "deterministic",
+          "run_id": "run:demo-extract-001"
+        },
+        "confidence_statement_id": "confidence:demo-link",
+        "selector": {
+          "source_span": {
+            "start": 0,
+            "end": 25
+          }
+        },
+        "security": {
+          "classification": "public",
+          "labels": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "op_id": "op:put-confidence",
+      "kind": "put-version",
+      "logical_id": "confidence:demo-link",
+      "object_type": "confidence-statement",
+      "schema_ref": "confidence-statement/0.1",
+      "version_id": "sha256:3728d1ff19105d310ae31d69e2f1d6f8688e1b48b20154d6670bf7ecab214fec",
+      "value": {
+        "schema": "confidence-statement/0.1",
+        "confidence_id": "confidence:demo-link",
+        "target": {
+          "kind": "evidence-link",
+          "id": "link:demo-observation-claim"
+        },
+        "kind": "probability",
+        "value": 0.82,
+        "coverage": 0.9,
+        "calibration": {
+          "method": "isotonic",
+          "dataset_digest": "sha256:1110d16494c464e49a715b8dffd5c6c3212e34cb70375fa71c044942e3d9c1bf",
+          "version": "1.0.0",
+          "sample_size": 100,
+          "metrics": [
+            {
+              "name": "brier",
+              "value": 0.12,
+              "unit": "1"
+            },
+            {
+              "name": "ece",
+              "value": 0.04,
+              "unit": "1"
+            }
+          ]
+        },
+        "applicability": {
+          "domain": "synthetic-fixture",
+          "cohort": "demo-v1"
+        },
+        "dependency_assumptions": [
+          "single independent source"
+        ],
+        "created_at": "2026-07-24T12:03:00Z"
+      }
+    },
+    {
+      "op_id": "op:verify-link",
+      "kind": "record-verification",
+      "logical_id": "verification:demo-link",
+      "version_id": "sha256:33f7885caa9e22206141830606139f76c73755e074720dda88144b91acc73dc9",
+      "verification": {
+        "schema": "verification-result/0.1",
+        "verification_id": "verification:demo-link",
+        "verifier": {
+          "algorithm_id": "demo-verifier",
+          "version": "1.0.0",
+          "implementation_digest": "sha256:60cd185493049562af2edc018f1ca7fb566f1ebca26f9e6fba2c8b76116dfc9b",
+          "parameters_digest": "sha256:2c50f20236e87c866b6530b596296a946d8e79e1ba60f8060c21327d27fdf538",
+          "environment_digest": "sha256:8a7283feefaf048c8effb7e72e26e548ca0356c809dafe8e3fadce230488f584",
+          "reproducibility": "deterministic",
+          "run_id": "run:demo-verify-001"
+        },
+        "input_version_ids": [
+          "sha256:e17573a01998d114461e27799023d5203096f559d6d4e4461149c17203f45463",
+          "sha256:510a3d0c5f7c4765e60768987943e60f169d0b5db554ec781abb986077ff38ac"
+        ],
+        "status": "pass",
+        "measurements": [
+          {
+            "name": "contradictions",
+            "value": 0,
+            "unit": "count"
+          }
+        ],
+        "thresholds": [
+          {
+            "measurement": "contradictions",
+            "operator": "=",
+            "value": 0,
+            "unit": "count",
+            "policy_version": "demo-policy/1.0"
+          }
+        ],
+        "ran_at": "2026-07-24T12:04:00Z",
+        "output_hash": "sha256:bd2bdbf809a91a6dd6c8c3c0b554d6b3107b28ac14771b4cba95b840c3e3e693"
+      }
+    },
+    {
+      "op_id": "op:put-hypothesis",
+      "kind": "put-version",
+      "logical_id": "hypothesis:demo-main",
+      "object_type": "hypothesis-branch",
+      "schema_ref": "hypothesis-branch/0.1",
+      "version_id": "sha256:745b80d0a34136dbcbed8f71384ae05a155fd47a41546f9c847b52109386bd2a",
+      "value": {
+        "schema": "hypothesis-branch/0.1",
+        "hypothesis_id": "hypothesis:demo-main",
+        "branch_id": "branch:main",
+        "parent_hypothesis_ids": [],
+        "claim_version_ids": [
+          "sha256:e17573a01998d114461e27799023d5203096f559d6d4e4461149c17203f45463"
+        ],
+        "evidence_link_version_ids": [
+          "sha256:510a3d0c5f7c4765e60768987943e60f169d0b5db554ec781abb986077ff38ac"
+        ],
+        "assumptions": [
+          "The source text is interpreted in degrees Celsius."
+        ],
+        "domain_payload": {
+          "schema": "demo.hypothesis/1.0",
+          "value_hash": "sha256:2aae317e42c6405cf683acd3db643d356596e96599859481357b6af861d2c0ef",
+          "value": {
+            "selected_claims": [
+              "claim:demo-temperature-limit"
+            ],
+            "policy": "demo-policy/1.0"
+          }
+        },
+        "alternative_hypothesis_ids": [],
+        "contradiction_ids": [],
+        "created_by": {
+          "actor_id": "actor:demo-curator",
+          "kind": "human",
+          "role": "reviewer"
+        },
+        "created_at": "2026-07-24T12:05:00Z",
+        "security": {
+          "classification": "public",
+          "labels": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "op_id": "op:decide",
+      "kind": "record-decision",
+      "logical_id": "decision:demo-accept",
+      "version_id": "sha256:64f6984bb64dad75a78adb31121110b474e67fa48b80a323de06f7e6ca81a57f",
+      "decision": {
+        "schema": "decision-record/0.1",
+        "decision_id": "decision:demo-accept",
+        "target": {
+          "kind": "hypothesis",
+          "id": "hypothesis:demo-main"
+        },
+        "action": "accept",
+        "actor": {
+          "actor_id": "actor:demo-curator",
+          "kind": "human",
+          "role": "reviewer"
+        },
+        "rationale": "Accepted for the synthetic conformance fixture only.",
+        "policy_refs": [
+          "demo-policy/1.0"
+        ],
+        "decided_at": "2026-07-24T12:06:00Z"
+      }
+    }
+  ],
+  "affected_claim_ids": [
+    "claim:demo-temperature-limit"
+  ],
+  "source_artifact_digests": [
+    "sha256:407b14154ed76fef94099ecb821dae5d85f621d9587f3fac0d2a29429d259b9b"
+  ],
+  "producer": {
+    "algorithm_id": "demo-extractor",
+    "version": "1.0.0",
+    "implementation_digest": "sha256:78b786e153708b23aa476081fb2ee156f52b67e2482472b71d873dfc4fa02113",
+    "parameters_digest": "sha256:272035617f5d817145c340c8278848d688eddec4333e42fd93a3283a9aebf142",
+    "environment_digest": "sha256:8a7283feefaf048c8effb7e72e26e548ca0356c809dafe8e3fadce230488f584",
+    "reproducibility": "deterministic",
+    "run_id": "run:demo-extract-001"
+  },
+  "verification_result_ids": [
+    "verification:demo-link"
+  ],
+  "created_at": "2026-07-24T12:07:00Z",
+  "authorization": {
+    "policy_ref": "demo-authorization/1.0",
+    "outcome": "allow",
+    "reason": "Synthetic fixture"
+  },
+  "security": {
+    "classification": "public",
+    "labels": [
+      "fixture"
+    ]
+  },
+  "signature": null
+}

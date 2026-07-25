@@ -1,0 +1,135 @@
+{
+  "schema": "org.svend4.heritageweave/synthetic-generator-blueprint/0.1",
+  "fixture_kind": "generator-blueprint",
+  "dataset_id": "heritageweave-synthetic-grid-4x3-v1",
+  "materialization_status": "not-generated",
+  "generator": {
+    "generator_id": "heritageweave.synthetic-grid",
+    "generator_version": "0.1.0",
+    "seed": 20260724,
+    "determinism_scope": "pinned-python-and-image-library-environment",
+    "canvas": {
+      "width_px": 1600,
+      "height_px": 1200,
+      "colour_mode": "RGB",
+      "background_model": "procedural-paper-v1",
+      "mark_model": "procedural-lines-text-and-stains-v1"
+    },
+    "grid": {
+      "columns": 4,
+      "rows": 3,
+      "logical_cell_width_px": 400,
+      "logical_cell_height_px": 400,
+      "observation_context_px": 32,
+      "output_width_px": 464,
+      "output_height_px": 464,
+      "outer_padding": "deterministic-reflect",
+      "contour_model": "complementary-jittered-seam-v1"
+    },
+    "outputs": {
+      "raster_media_type": "image/png",
+      "mask_media_type": "image/png",
+      "mask_encoding": "uint8-binary-0-or-255",
+      "content_hash_algorithm": "sha256",
+      "ingest_manifest": "generated/ingest-manifest.json"
+    }
+  },
+  "expected_counts": {
+    "fragments": 12,
+    "horizontal_seams": 9,
+    "vertical_seams": 8,
+    "total_seams": 17
+  },
+  "fragments": [
+    {
+      "fragment_id": "fragment:r1c1",
+      "row": 1,
+      "column": 1,
+      "raster_ref": "generated/fragments/fragment-r1c1.png",
+      "mask_ref": "generated/masks/fragment-r1c1-mask.png"
+    },
+    {
+      "fragment_id": "fragment:r1c2",
+      "row": 1,
+      "column": 2,
+      "raster_ref": "generated/fragments/fragment-r1c2.png",
+      "mask_ref": "generated/masks/fragment-r1c2-mask.png"
+    },
+    {
+      "fragment_id": "fragment:r1c3",
+      "row": 1,
+      "column": 3,
+      "raster_ref": "generated/fragments/fragment-r1c3.png",
+      "mask_ref": "generated/masks/fragment-r1c3-mask.png"
+    },
+    {
+      "fragment_id": "fragment:r1c4",
+      "row": 1,
+      "column": 4,
+      "raster_ref": "generated/fragments/fragment-r1c4.png",
+      "mask_ref": "generated/masks/fragment-r1c4-mask.png"
+    },
+    {
+      "fragment_id": "fragment:r2c1",
+      "row": 2,
+      "column": 1,
+      "raster_ref": "generated/fragments/fragment-r2c1.png",
+      "mask_ref": "generated/masks/fragment-r2c1-mask.png"
+    },
+    {
+      "fragment_id": "fragment:r2c2",
+      "row": 2,
+      "column": 2,
+      "raster_ref": "generated/fragments/fragment-r2c2.png",
+      "mask_ref": "generated/masks/fragment-r2c2-mask.png"
+    },
+    {
+      "fragment_id": "fragment:r2c3",
+      "row": 2,
+      "column": 3,
+      "raster_ref": "generated/fragments/fragment-r2c3.png",
+      "mask_ref": "generated/masks/fragment-r2c3-mask.png"
+    },
+    {
+      "fragment_id": "fragment:r2c4",
+      "row": 2,
+      "column": 4,
+      "raster_ref": "generated/fragments/fragment-r2c4.png",
+      "mask_ref": "generated/masks/fragment-r2c4-mask.png"
+    },
+    {
+      "fragment_id": "fragment:r3c1",
+      "row": 3,
+      "column": 1,
+      "raster_ref": "generated/fragments/fragment-r3c1.png",
+      "mask_ref": "generated/masks/fragment-r3c1-mask.png"
+    },
+    {
+      "fragment_id": "fragment:r3c2",
+      "row": 3,
+      "column": 2,
+      "raster_ref": "generated/fragments/fragment-r3c2.png",
+      "mask_ref": "generated/masks/fragment-r3c2-mask.png"
+    },
+    {
+      "fragment_id": "fragment:r3c3",
+      "row": 3,
+      "column": 3,
+      "raster_ref": "generated/fragments/fragment-r3c3.png",
+      "mask_ref": "generated/masks/fragment-r3c3-mask.png"
+    },
+    {
+      "fragment_id": "fragment:r3c4",
+      "row": 3,
+      "column": 4,
+      "raster_ref": "generated/fragments/fragment-r3c4.png",
+      "mask_ref": "generated/masks/fragment-r3c4-mask.png"
+    }
+  ],
+  "ground_truth_ref": "ground-truth.json",
+  "hash_policy": {
+    "blueprint_hashes_artifact_bytes": false,
+    "materializer_must_emit_byte_hashes": true,
+    "matcher_must_not_read_ground_truth": true
+  }
+}

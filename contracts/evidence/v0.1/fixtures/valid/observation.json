@@ -1,0 +1,36 @@
+{
+  "schema": "observation/0.1",
+  "observation_id": "observation:demo-limit",
+  "source_artifact_id": "artifact:demo-source",
+  "selector": {
+    "schema": "research.text-selector/1.0",
+    "value": {
+      "start": 0,
+      "end": 25
+    }
+  },
+  "observed_time": {
+    "ingested_at": "2026-07-24T12:01:00Z",
+    "clock_domain": "fixture"
+  },
+  "extractor": {
+    "algorithm_id": "demo-extractor",
+    "version": "1.0.0",
+    "implementation_digest": "sha256:78b786e153708b23aa476081fb2ee156f52b67e2482472b71d873dfc4fa02113",
+    "parameters_digest": "sha256:272035617f5d817145c340c8278848d688eddec4333e42fd93a3283a9aebf142",
+    "environment_digest": "sha256:8a7283feefaf048c8effb7e72e26e548ca0356c809dafe8e3fadce230488f584",
+    "reproducibility": "deterministic",
+    "run_id": "run:demo-extract-001"
+  },
+  "payload_schema": "research.statement/1.0",
+  "payload_hash": "sha256:07277a793d336ec394b3489e8f66e2bb23c63409990f9f9db3dfaecc2aede82e",
+  "payload": {
+    "text": "temperature limit is 80 C"
+  },
+  "security": {
+    "classification": "public",
+    "labels": [
+      "fixture"
+    ]
+  }
+}

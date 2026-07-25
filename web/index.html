@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f3efe4">
+  <meta
+    name="description"
+    content="GeoWeave Evidence Atlas — карта сборки фрагментов, гипотез и доказательств."
+  >
+  <title>GeoWeave Evidence Atlas</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Перейти к атласу</a>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="GeoWeave Evidence Atlas">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+          <path d="M7 10.5 20.5 5 37 12.5 33.5 32 18 39 6 30Z"></path>
+          <path d="m7 10.5 12 7.5 18-5.5M19 18l-1 21m1-21 14.5 14"></path>
+          <circle cx="19" cy="18" r="2.7"></circle>
+        </svg>
+        <div>
+          <p class="eyebrow">Evidence-aware reconstruction</p>
+          <h1>GeoWeave <span>Evidence Atlas</span></h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="connection-cluster" aria-live="polite">
+          <span id="connectionBadge" class="connection-badge is-loading">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="connectionText">Подключение…</span>
+          </span>
+          <span class="revision-badge">
+            Ревизия <strong id="revisionValue">—</strong>
+          </span>
+          <span id="hashValue" class="hash-value" aria-label="Хеш текущей сцены">—</span>
+        </div>
+        <button id="rebuildButton" class="rebuild-button" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M16.2 7.1A6.8 6.8 0 1 0 16.5 12M16.2 3.7v3.8h-3.8"></path>
+          </svg>
+          <span>Пересобрать демо</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="workspace" class="workspace">
+      <section class="atlas-panel" aria-labelledby="atlasTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Рабочая сцена</p>
+            <h2 id="atlasTitle">Карта фрагментов и стыков</h2>
+          </div>
+          <div class="scene-meta">
+            <span id="sceneIdValue">Сцена —</span>
+            <span id="crsValue">CRS —</span>
+          </div>
+        </div>
+
+        <div id="mapStage" class="map-stage">
+          <div class="map-toolbar" aria-label="Управление картой">
+            <button id="zoomOutButton" class="map-tool" type="button" aria-label="Уменьшить масштаб">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="5.2"></circle>
+                <path d="M12.3 12.3 17 17M5.8 8.5h5.4"></path>
+              </svg>
+            </button>
+            <button id="zoomInButton" class="map-tool" type="button" aria-label="Увеличить масштаб">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="5.2"></circle>
+                <path d="M12.3 12.3 17 17M8.5 5.8v5.4M5.8 8.5h5.4"></path>
+              </svg>
+            </button>
+            <button id="fitButton" class="map-tool map-tool-wide" type="button">
+              Вписать
+            </button>
+          </div>
+
+          <svg
+            id="atlasMap"
+            class="atlas-map"
+            viewBox="0 0 1000 650"
+            role="img"
+            aria-labelledby="mapTitle mapDescription"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            <title id="mapTitle">Схема сборки GeoWeave</title>
+            <desc id="mapDescription">
+              Фрагменты показаны полигонами, а гипотезы стыков — линиями.
+              Низкая уверенность обозначена туманной штриховкой.
+            </desc>
+            <defs>
+              <pattern id="minorGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M24 0H0V24" class="grid-line"></path>
+              </pattern>
+              <pattern id="confidenceHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                <line x1="0" y1="0" x2="0" y2="12" class="confidence-hatch-line"></line>
+              </pattern>
+              <filter id="softFog" x="-45%" y="-45%" width="190%" height="190%">
+                <feGaussianBlur stdDeviation="10"></feGaussianBlur>
+              </filter>
+              <filter id="selectedLift" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#284b3a" flood-opacity=".22"></feDropShadow>
+              </filter>
+              <marker id="seamArrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+                <path d="M0 0 7 3.5 0 7Z" class="seam-arrow"></path>
+              </marker>
+            </defs>
+            <rect class="map-paper" x="-10000" y="-10000" width="20000" height="20000"></rect>
+            <rect class="map-grid" x="-10000" y="-10000" width="20000" height="20000"></rect>
+            <g id="mapViewport">
+              <g id="fogLayer" aria-hidden="true"></g>
+              <g id="fragmentLayer"></g>
+              <g id="seamLayer"></g>
+              <g id="labelLayer" aria-hidden="true"></g>
+            </g>
+          </svg>
+
+          <div id="mapLoading" class="map-message is-visible" role="status">
+            <span class="loader" aria-hidden="true"></span>
+            <span>Загружаем доказательства и геометрию…</span>
+          </div>
+          <div id="mapEmpty" class="map-message" role="status">
+            <strong>Сцена пока пуста</strong>
+            <span>Запустите пересборку или проверьте API.</span>
+          </div>
+        </div>
+
+        <div class="map-footer">
+          <ul class="legend" aria-label="Легенда карты">
+            <li><span class="legend-swatch fragment-swatch" aria-hidden="true"></span>Фрагмент</li>
+            <li><span class="legend-line accepted-line" aria-hidden="true"></span>Принятый стык</li>
+            <li><span class="legend-line candidate-line" aria-hidden="true"></span>Гипотеза</li>
+            <li><span class="legend-swatch fog-swatch" aria-hidden="true"></span>Низкая уверенность</li>
+          </ul>
+          <p class="map-hint">Колесо — масштаб, перетаскивание — навигация, выбор — детали.</p>
+        </div>
+
+        <div id="selectionSummary" class="selection-summary" aria-live="polite">
+          <span class="selection-kicker">Выбор</span>
+          <strong id="selectionTitle">Ничего не выбрано</strong>
+          <span id="selectionDetail">Выберите фрагмент или линию стыка на карте.</span>
+        </div>
+      </section>
+
+      <aside class="evidence-rail" aria-label="Гипотезы и доказательства">
+        <section class="rail-section verification-section" aria-labelledby="verificationTitle">
+          <div class="rail-heading">
+            <div>
+              <p class="eyebrow">Контроль качества</p>
+              <h2 id="verificationTitle">Верификация</h2>
+            </div>
+            <span id="verificationBadge" class="quality-badge is-neutral">—</span>
+          </div>
+          <dl id="verificationMetrics" class="metrics-list">
+            <div>
+              <dt>Состояние</dt>
+              <dd>Ожидание данных</dd>
+            </div>
+          </dl>
+          <ul id="verificationIssues" class="issue-list" aria-label="Замечания верификации"></ul>
+        </section>
+
+        <section class="rail-section hypotheses-section" aria-labelledby="hypothesesTitle">
+          <div class="rail-heading">
+            <div>
+              <p class="eyebrow">Кандидатные связи</p>
+              <h2 id="hypothesesTitle">Гипотезы</h2>
+            </div>
+            <span id="hypothesisCount" class="count-badge">0</span>
+          </div>
+          <div id="hypothesisList" class="hypothesis-list">
+            <p class="rail-empty">Гипотез пока нет.</p>
+          </div>
+        </section>
+
+        <section class="rail-section evidence-section" aria-labelledby="evidenceTitle">
+          <div class="rail-heading">
+            <div>
+              <p class="eyebrow">Почему этот стык</p>
+              <h2 id="evidenceTitle">Доказательства</h2>
+            </div>
+          </div>
+          <div id="evidenceContent" class="evidence-content">
+            <p class="rail-empty">Выберите гипотезу, чтобы увидеть компоненты оценки.</p>
+          </div>
+        </section>
+
+        <section class="rail-section history-section" aria-labelledby="historyTitle">
+          <div class="rail-heading">
+            <div>
+              <p class="eyebrow">Журнал изменений</p>
+              <h2 id="historyTitle">История</h2>
+            </div>
+            <span id="historyRevision" class="count-badge">—</span>
+          </div>
+          <ol id="historyList" class="history-list">
+            <li class="rail-empty">История пока не загружена.</li>
+          </ol>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="page-footer">
+      <p>GeoWeave MVP · семантическая реконструкция с прослеживаемыми доказательствами</p>
+      <p id="updatedAt">Данные ещё не загружены</p>
+    </footer>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="assertive" aria-atomic="true"></div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heritageweave-spike"
+version = "0.0.0"
+description = "Bounded HeritageWeave MVP-0 reconstruction spike."
+requires-python = ">=3.11"
+dependencies = []
+
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.heritageweave.spike]
+status = "experimental"
+contract-version = "0.1"
+synthetic-dataset = "heritageweave-synthetic-grid-4x3-v1"
+fragment-count = 12
+ground-truth-seam-count = 17
+domain-parent-imports = false
+demo-repository-kernel-adapter = true
+geoweave-imports-allowed = false
+evidence-adapter-boundary = "heritageweave.evidence_adapter"
+
